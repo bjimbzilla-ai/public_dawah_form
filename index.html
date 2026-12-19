@@ -1,5 +1,5 @@
 <!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>দাওয়াতি কার্যক্রমের তথ্য সংগ্রহ</title>
-<style>@import url('https://fonts.googleapis.com/css2?family=Tiro+Bangla&display=swap');*{box-sizing:border-box;font-family:"Tiro Bangla",serif}body{margin:0;padding:16px;background:#f2f7f3;color:#18372a}main{max-width:960px;margin:auto}header,.panel{background:white;border:1px solid #c4d5ca;border-radius:14px;padding:18px;margin-bottom:14px}h1,h2{color:#176b4b;margin:0 0 12px}h1{font-size:24px}.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}label{display:block;font-size:14px}input{padding:8px;border:1px solid #aabdb0;border-radius:7px;width:100%;font-size:15px}table{border-collapse:collapse;width:100%;min-width:610px}th,td{border:1px solid #718b7b;padding:7px;text-align:center}th{background:#edf5ef;font-weight:normal}td:first-child,th:first-child{text-align:left;min-width:245px}.wrap{overflow:auto}td input{text-align:center;min-width:65px}.actions{margin:16px 0}button{background:#176b4b;color:white;border:0;border-radius:8px;padding:11px 22px;font-size:16px;cursor:pointer}button:disabled{opacity:.6}#status{margin-left:12px;font-size:14px}@media(max-width:650px){.meta{grid-template-columns:1fr}body{padding:8px}}.builder-box{border:1px solid #b9cabe;border-radius:9px;padding:12px;margin:10px 0}.builder-box input{margin:4px 0}.builder-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}.smallbtn{padding:6px 10px;font-size:13px;margin:3px}@media(max-width:650px){.builder-row{grid-template-columns:1fr}}\n</style></head><body><main>
+<style>@import url('https://fonts.googleapis.com/css2?family=Tiro+Bangla&display=swap');*{box-sizing:border-box;font-family:"Tiro Bangla",serif}body{margin:0;padding:16px;background:#f2f7f3;color:#18372a}main{max-width:960px;margin:auto}header,.panel{background:white;border:1px solid #c4d5ca;border-radius:14px;padding:18px;margin-bottom:14px}h1,h2{color:#176b4b;margin:0 0 12px}h1{font-size:24px}.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}label{display:block;font-size:14px}input{padding:8px;border:1px solid #aabdb0;border-radius:7px;width:100%;font-size:15px}table{border-collapse:collapse;width:100%;min-width:610px}th,td{border:1px solid #718b7b;padding:7px;text-align:center}th{background:#edf5ef;font-weight:normal;position:relative} .custom-table th{user-select:none} .col-resize-handle{position:absolute;right:-3px;top:0;width:8px;height:100%;cursor:col-resize;touch-action:none;z-index:2;background:transparent} .col-resize-handle:hover,.col-resize-handle.dragging{background:#2b9b68;opacity:.75} body.col-resizing{cursor:col-resize!important;user-select:none!important}td:first-child,th:first-child{text-align:left;min-width:245px}.wrap{overflow:auto}td input{text-align:center;min-width:65px}.actions{margin:16px 0}button{background:#176b4b;color:white;border:0;border-radius:8px;padding:11px 22px;font-size:16px;cursor:pointer}button:disabled{opacity:.6}#status{margin-left:12px;font-size:14px}@media(max-width:650px){.meta{grid-template-columns:1fr}body{padding:8px}}.builder-box{border:1px solid #b9cabe;border-radius:9px;padding:12px;margin:10px 0}.builder-box input{margin:4px 0}.builder-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}.smallbtn{padding:6px 10px;font-size:13px;margin:3px}@media(max-width:650px){.builder-row{grid-template-columns:1fr}}\n</style></head><body><main>
 <header><h1>দাওয়াতি কার্যক্রমের তথ্য সংগ্রহ ফরম</h1>নির্ধারিত মাসের কার্যক্রমের তথ্য পূরণ করে জমা দিন।</header>
 <section class="panel"><h2>প্রতিবেদনের পরিচিতি</h2><div class="meta"><div><label>প্রতিবেদন মাস<input id="month" type="month" required></label></div><div><label>সাংগঠনিক স্তর/প্রতিষ্ঠান<input id="org" placeholder="উপজেলা/ইউনিয়ন/ওয়ার্ড/ইউনিট" required></label></div><div><label>প্রতিবেদনকারীর নাম<input id="reporter" required></label></div></div></section>
 <section class="panel"><h2>১. ইউনিটে নিয়মিত গ্রুপভিত্তিক দাওয়াত</h2><div class="wrap"><table><tr><th>বিবরণ</th><th>মোট</th><th>পুরুষ</th><th>মহিলা</th></tr>
@@ -34,11 +34,40 @@ async function loadConfig(){
 function renderCustomTables(){
  const root=document.getElementById("customTables");root.innerHTML="";
  (formConfig.sections||[]).forEach((sec,si)=>{
+  sec.columnWidths=sec.columnWidths||sec.columns.map(()=>150);
   const box=document.createElement("section");box.className="panel";
-  const widths=sec.columnWidths||[];
-  let table=`<h2>${esc(sec.title)}</h2><div class="wrap"><table><colgroup><col style="min-width:245px">${sec.columns.map((c,ci)=>`<col style="width:${Math.max(70,Math.min(600,Number(widths[ci])||150))}px">`).join("")}</colgroup><thead><tr><th>বিবরণ</th>${sec.columns.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>`;
+  let table=`<h2>${esc(sec.title)}</h2><div class="wrap"><table class="custom-table"><colgroup><col style="min-width:245px;width:245px">${sec.columns.map((c,ci)=>`<col data-custom-col="${si}_${ci}" style="width:${Math.max(70,Math.min(600,Number(sec.columnWidths[ci])||150))}px">`).join("")}</colgroup><thead><tr><th>বিবরণ</th>${sec.columns.map((c,ci)=>`<th data-resize-th="${si}_${ci}">${esc(c)}<span class="col-resize-handle" data-resize="${si}_${ci}" title="মাউস দিয়ে টেনে কলামের প্রস্থ পরিবর্তন করুন"></span></th>`).join("")}</tr></thead><tbody>`;
   (sec.rows||[]).forEach((r,ri)=>{table+=`<tr><td>${esc(r.label)}</td>${sec.columns.map((c,ci)=>`<td><input type="text" data-custom="${si}_${ri}_${ci}" placeholder="${esc(r.placeholders?.[ci]||"তথ্য লিখুন")}"></td>`).join("")}</tr>`});
   box.innerHTML=table+"</tbody></table></div>";root.appendChild(box);
+ });
+ root.querySelectorAll("[data-resize]").forEach(handle=>{
+  handle.addEventListener("pointerdown",ev=>{
+   ev.preventDefault();
+   const [si,ci]=handle.dataset.resize.split("_").map(Number);
+   const sec=formConfig.sections[si];
+   const col=root.querySelector(`col[data-custom-col="${si}_${ci}"]`);
+   if(!sec||!col)return;
+   const startX=ev.clientX;
+   const startWidth=Math.max(70,Math.min(600,Number(sec.columnWidths[ci])||150));
+   handle.classList.add("dragging");
+   document.body.classList.add("col-resizing");
+   handle.setPointerCapture(ev.pointerId);
+   const move=e=>{
+    const width=Math.max(70,Math.min(600,Math.round(startWidth+e.clientX-startX)));
+    sec.columnWidths[ci]=width;
+    col.style.width=width+"px";
+   };
+   const stop=()=>{
+    handle.classList.remove("dragging");
+    document.body.classList.remove("col-resizing");
+    handle.removeEventListener("pointermove",move);
+    handle.removeEventListener("pointerup",stop);
+    handle.removeEventListener("pointercancel",stop);
+   };
+   handle.addEventListener("pointermove",move);
+   handle.addEventListener("pointerup",stop);
+   handle.addEventListener("pointercancel",stop);
+  });
  });
 }
 function renderBuilder(){
@@ -81,4 +110,3 @@ if(metrics.invalid){status.textContent="শুধু ০ বা তার বে
 let {error}=await client.from("dawah_reports").insert({report_month:month+"-01",organization:org,reporter_name:reporter,metrics,custom_data:Object.fromEntries([...document.querySelectorAll("[data-custom]")].map(e=>[e.dataset.custom,e.value]))});b.disabled=false;
 status.textContent=error?"জমা হয়নি: "+error.message:"সফলভাবে জমা হয়েছে।";if(!error)document.querySelectorAll('input[type="number"]').forEach(x=>x.value="");};
 </script></body></html>
-
