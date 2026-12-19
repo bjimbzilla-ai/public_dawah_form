@@ -1,1 +1,84 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>দাওয়াতি কার্যক্রমের তথ্য সংগ্রহ</title>
+<style>@import url('https://fonts.googleapis.com/css2?family=Tiro+Bangla&display=swap');*{box-sizing:border-box;font-family:"Tiro Bangla",serif}body{margin:0;padding:16px;background:#f2f7f3;color:#18372a}main{max-width:960px;margin:auto}header,.panel{background:white;border:1px solid #c4d5ca;border-radius:14px;padding:18px;margin-bottom:14px}h1,h2{color:#176b4b;margin:0 0 12px}h1{font-size:24px}.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}label{display:block;font-size:14px}input{padding:8px;border:1px solid #aabdb0;border-radius:7px;width:100%;font-size:15px}table{border-collapse:collapse;width:100%;min-width:610px}th,td{border:1px solid #718b7b;padding:7px;text-align:center}th{background:#edf5ef;font-weight:normal}td:first-child,th:first-child{text-align:left;min-width:245px}.wrap{overflow:auto}td input{text-align:center;min-width:65px}.actions{margin:16px 0}button{background:#176b4b;color:white;border:0;border-radius:8px;padding:11px 22px;font-size:16px;cursor:pointer}button:disabled{opacity:.6}#status{margin-left:12px;font-size:14px}@media(max-width:650px){.meta{grid-template-columns:1fr}body{padding:8px}}.builder-box{border:1px solid #b9cabe;border-radius:9px;padding:12px;margin:10px 0}.builder-box input{margin:4px 0}.builder-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}.smallbtn{padding:6px 10px;font-size:13px;margin:3px}@media(max-width:650px){.builder-row{grid-template-columns:1fr}}\n</style></head><body><main>
+<header><h1>দাওয়াতি কার্যক্রমের তথ্য সংগ্রহ ফরম</h1>নির্ধারিত মাসের কার্যক্রমের তথ্য পূরণ করে জমা দিন।</header>
+<section class="panel"><h2>প্রতিবেদনের পরিচিতি</h2><div class="meta"><div><label>প্রতিবেদন মাস<input id="month" type="month" required></label></div><div><label>সাংগঠনিক স্তর/প্রতিষ্ঠান<input id="org" placeholder="উপজেলা/ইউনিয়ন/ওয়ার্ড/ইউনিট" required></label></div><div><label>প্রতিবেদনকারীর নাম<input id="reporter" required></label></div></div></section>
+<section class="panel"><h2>১. ইউনিটে নিয়মিত গ্রুপভিত্তিক দাওয়াত</h2><div class="wrap"><table><tr><th>বিবরণ</th><th>মোট</th><th>পুরুষ</th><th>মহিলা</th></tr>
+<tr><td>কতটি গ্রুপ বের হয়েছে</td><td><input type="number" min="0" id="groups_total"></td><td><input type="number" min="0" id="groups_male"></td><td><input type="number" min="0" id="groups_female"></td></tr>
+<tr><td>অংশগ্রহণকারীর সংখ্যা</td><td><input type="number" min="0" id="participants_total"></td><td><input type="number" min="0" id="participants_male"></td><td><input type="number" min="0" id="participants_female"></td></tr>
+<tr><td>কতজনের নিকট দাওয়াত পৌঁছানো হয়েছে</td><td><input type="number" min="0" id="reach_group_total"></td><td><input type="number" min="0" id="reach_group_male"></td><td><input type="number" min="0" id="reach_group_female"></td></tr>
+<tr><td>কতজন সহযোগীসদস্য হয়েছেন</td><td><input type="number" min="0" id="helpers_group_total"></td><td><input type="number" min="0" id="helpers_group_male"></td><td><input type="number" min="0" id="helpers_group_female"></td></tr></table></div></section>
+<section class="panel"><h2>২. ব্যক্তিগত ও টার্গেটভিত্তিক দাওয়াত</h2><div class="wrap"><table><tr><th rowspan="2">বিবরণ</th><th colspan="2">পুরুষ</th><th colspan="2">মহিলা</th></tr><tr><th>সদস্য (রুকন)</th><th>কর্মী</th><th>সদস্য (রুকন)</th><th>কর্মী</th></tr>
+<tr><td>মোট জনশক্তি সংখ্যা</td><td><input type="number" min="0" id="manpower_mm"></td><td><input type="number" min="0" id="manpower_mw"></td><td><input type="number" min="0" id="manpower_fm"></td><td><input type="number" min="0" id="manpower_fw"></td></tr>
+<tr><td>কতজন ব্যক্তিগতভাবে দাওয়াতি কাজ করেছেন</td><td><input type="number" min="0" id="personal_mm"></td><td><input type="number" min="0" id="personal_mw"></td><td><input type="number" min="0" id="personal_fm"></td><td><input type="number" min="0" id="personal_fw"></td></tr></table></div>
+<div class="wrap" style="margin-top:12px"><table><tr><th>বিবরণ</th><th>মোট</th><th>পুরুষ</th><th>মহিলা</th></tr>
+<tr><td>কতজনের নিকট দাওয়াত পৌঁছানো হয়েছে</td><td><input type="number" min="0" id="reach_personal_total"></td><td><input type="number" min="0" id="reach_personal_male"></td><td><input type="number" min="0" id="reach_personal_female"></td></tr>
+<tr><td>কতজন সহযোগী সদস্য হয়েছেন</td><td><input type="number" min="0" id="helpers_personal_total"></td><td><input type="number" min="0" id="helpers_personal_male"></td><td><input type="number" min="0" id="helpers_personal_female"></td></tr></table></div></section>
+<section class="panel"><h2>৩. সাধারণ সভা/দাওয়াতি সভা ও অন্যান্য কার্যক্রমের মাধ্যমে দাওয়াত</h2><div class="wrap"><table><tr><th>বিবরণ</th><th>মোট</th><th>পুরুষ</th><th>মহিলা</th></tr>
+<tr><td>কতজনের নিকট দাওয়াত পৌঁছানো হয়েছে</td><td><input type="number" min="0" id="reach_meeting_total"></td><td><input type="number" min="0" id="reach_meeting_male"></td><td><input type="number" min="0" id="reach_meeting_female"></td></tr>
+<tr><td>কতজন সহযোগী সদস্য হয়েছেন</td><td><input type="number" min="0" id="helpers_meeting_total"></td><td><input type="number" min="0" id="helpers_meeting_male"></td><td><input type="number" min="0" id="helpers_meeting_female"></td></tr></table></div></section>
+<section id="customTables"></section><section class="panel" id="adminPanel"><h2>অ্যাডমিন প্যানেল</h2><p>শুধু অনুমোদিত অ্যাডমিন লগইন করে রিপোর্ট ফরমের নতুন টেবিল, কলাম, সারি ও ইনপুট ঘর তৈরি করতে পারবেন।</p><div class="meta"><div><label>অ্যাডমিন ইমেইল<input id="adminEmail" type="email"></label></div><div><label>পাসওয়ার্ড<input id="adminPassword" type="password"></label></div><div style="display:flex;align-items:end"><button id="adminLogin" type="button">অ্যাডমিন লগইন</button></div></div><div id="builder" style="display:none;margin-top:14px"><h3>ফরমের টেবিল সম্পাদনা</h3><div id="builderSections"></div><div class="actions"><button id="addSection" type="button">+ নতুন টেবিল</button><button id="saveConfig" type="button">ফরম সংরক্ষণ ও প্রকাশ</button><button id="adminLogout" type="button">লগআউট</button></div></div><span id="adminStatus"></span></section><div class="actions"><button id="send">তথ্য জমা দিন</button><span id="status"></span></div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+
+const client = supabase.createClient(
+  "https://dvypgxxmstkmvrhacxca.supabase.co",
+  "sb_publishable_cH4RheLuQsTzjWH4uaNV6w_zSHr5Gmn"
+);
+
+
+let formConfig={sections:[]};
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function loadConfig(){
+ const {data,error}=await client.from("dawah_form_config").select("config").eq("id","main").maybeSingle();
+ if(!error&&data?.config){formConfig=data.config;renderCustomTables();}
+}
+function renderCustomTables(){
+ const root=document.getElementById("customTables");root.innerHTML="";
+ (formConfig.sections||[]).forEach((sec,si)=>{
+  const box=document.createElement("section");box.className="panel";
+  const widths=sec.columnWidths||[];
+  let table=`<h2>${esc(sec.title)}</h2><div class="wrap"><table><colgroup><col style="min-width:245px">${sec.columns.map((c,ci)=>`<col style="width:${Math.max(70,Math.min(600,Number(widths[ci])||150))}px">`).join("")}</colgroup><thead><tr><th>বিবরণ</th>${sec.columns.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>`;
+  (sec.rows||[]).forEach((r,ri)=>{table+=`<tr><td>${esc(r.label)}</td>${sec.columns.map((c,ci)=>`<td><input type="text" data-custom="${si}_${ri}_${ci}" placeholder="${esc(r.placeholders?.[ci]||"তথ্য লিখুন")}"></td>`).join("")}</tr>`});
+  box.innerHTML=table+"</tbody></table></div>";root.appendChild(box);
+ });
+}
+function renderBuilder(){
+ const root=document.getElementById("builderSections");root.innerHTML="";
+ (formConfig.sections||[]).forEach((sec,si)=>{
+  sec.columnWidths=sec.columnWidths||sec.columns.map(()=>150);
+  const box=document.createElement("div");box.className="builder-box";
+  box.innerHTML=`<label>টেবিলের শিরোনাম<input data-s-title="${si}" value="${esc(sec.title)}"></label><b>কলাম শিরোনাম ও বিন্যাস</b>${sec.columns.map((c,ci)=>`<div class="builder-row column-control"><input data-s-col="${si}_${ci}" value="${esc(c)}" placeholder="কলাম ${ci+1}"><label>প্রস্থ (px)<input type="number" min="70" max="600" step="10" data-col-width="${si}_${ci}" value="${Math.max(70,Math.min(600,Number(sec.columnWidths[ci])||150))}"></label><div><button class="smallbtn" data-col-up="${si}_${ci}" type="button" ${ci===0?"disabled":""}>↑ উপরে</button><button class="smallbtn" data-col-down="${si}_${ci}" type="button" ${ci===sec.columns.length-1?"disabled":""}>↓ নিচে</button><button class="smallbtn" data-del-col="${si}_${ci}" type="button" style="background:#a83232">🗑️ মুছুন</button></div></div>`).join("")}<button class="smallbtn" data-add-col="${si}" type="button">+ কলাম</button><hr><b>সারি / বিবরণ ও ইনপুট placeholder</b>${sec.rows.map((r,ri)=>`<div class="builder-row"><input data-r-label="${si}_${ri}" value="${esc(r.label)}" placeholder="বিবরণের নাম"><input data-r-ph="${si}_${ri}" value="${esc((r.placeholders||[]).join(" | "))}" placeholder="প্রতি কলামের placeholder | দিয়ে আলাদা করুন"></div>`).join("")}<button class="smallbtn" data-add-row="${si}" type="button">+ সারি</button><button class="smallbtn" data-del-sec="${si}" type="button">টেবিল মুছুন</button>`;
+  root.appendChild(box);
+ });
+ root.querySelectorAll("[data-add-col]").forEach(b=>b.onclick=()=>{let sec=formConfig.sections[+b.dataset.addCol];sec.columns.push("নতুন কলাম");sec.columnWidths=sec.columnWidths||[];sec.columnWidths.push(150);sec.rows.forEach(r=>(r.placeholders||=[]).push("তথ্য লিখুন"));renderBuilder();});
+ root.querySelectorAll("[data-del-col]").forEach(b=>b.onclick=()=>{let [si,ci]=b.dataset.delCol.split("_").map(Number),sec=formConfig.sections[si];if(sec.columns.length<=1){alert("কমপক্ষে একটি কলাম রাখতে হবে।");return;}if(!confirm("এই কলামটি মুছে ফেলবেন?"))return;sec.columns.splice(ci,1);(sec.columnWidths||[]).splice(ci,1);sec.rows.forEach(r=>(r.placeholders||[]).splice(ci,1));renderBuilder();});
+ root.querySelectorAll("[data-col-up],[data-col-down]").forEach(b=>b.onclick=()=>{let [si,ci]=(b.dataset.colUp??b.dataset.colDown).split("_").map(Number),sec=formConfig.sections[si],to=b.hasAttribute("data-col-up")?ci-1:ci+1;[sec.columns[ci],sec.columns[to]]=[sec.columns[to],sec.columns[ci]];sec.columnWidths=sec.columnWidths||sec.columns.map(()=>150);[sec.columnWidths[ci],sec.columnWidths[to]]=[sec.columnWidths[to],sec.columnWidths[ci]];sec.rows.forEach(r=>{r.placeholders=r.placeholders||[];[r.placeholders[ci],r.placeholders[to]]=[r.placeholders[to],r.placeholders[ci]];});renderBuilder();});
+ root.querySelectorAll("[data-col-width]").forEach(e=>e.onchange=()=>{let [si,ci]=e.dataset.colWidth.split("_").map(Number),sec=formConfig.sections[si];sec.columnWidths=sec.columnWidths||sec.columns.map(()=>150);sec.columnWidths[ci]=Math.max(70,Math.min(600,Number(e.value)||150));});
+ root.querySelectorAll("[data-add-row]").forEach(b=>b.onclick=()=>{let sec=formConfig.sections[+b.dataset.addRow];sec.rows.push({label:"নতুন বিবরণ",placeholders:sec.columns.map(()=>"তথ্য লিখুন")});renderBuilder();});
+ root.querySelectorAll("[data-del-sec]").forEach(b=>b.onclick=()=>{if(confirm("সম্পূর্ণ টেবিলটি মুছে ফেলবেন?")){formConfig.sections.splice(+b.dataset.delSec,1);renderBuilder();}});
+ root.querySelectorAll("input[data-s-title]").forEach(e=>e.onchange=()=>formConfig.sections[+e.dataset.sTitle].title=e.value);
+ root.querySelectorAll("input[data-s-col]").forEach(e=>e.onchange=()=>{let [si,ci]=e.dataset.sCol.split("_").map(Number);formConfig.sections[si].columns[ci]=e.value;});
+ root.querySelectorAll("input[data-r-label]").forEach(e=>e.onchange=()=>{let [si,ri]=e.dataset.rLabel.split("_").map(Number);formConfig.sections[si].rows[ri].label=e.value;});
+ root.querySelectorAll("input[data-r-ph]").forEach(e=>e.onchange=()=>{let [si,ri]=e.dataset.rPh.split("_").map(Number);formConfig.sections[si].rows[ri].placeholders=e.value.split("|").map(x=>x.trim());});
+}
+document.getElementById("adminLogin").onclick=async()=>{
+ const {data,error}=await client.auth.signInWithPassword({email:document.getElementById("adminEmail").value,password:document.getElementById("adminPassword").value});
+ const st=document.getElementById("adminStatus");if(error){st.textContent="লগইন হয়নি: "+error.message;return;}
+ const {data:allowed,error:ae}=await client.rpc("is_dawah_admin");
+ if(ae||!allowed){await client.auth.signOut();st.textContent="এই অ্যাকাউন্ট অ্যাডমিন হিসেবে অনুমোদিত নয়।";return;}
+ document.getElementById("builder").style.display="block";st.textContent="অ্যাডমিন লগইন সফল।";await loadConfig();renderBuilder();
+};
+document.getElementById("addSection").onclick=()=>{formConfig.sections.push({title:"নতুন টেবিল",columns:["মোট","পুরুষ","মহিলা"],rows:[{label:"নতুন বিবরণ",placeholders:["সংখ্যা লিখুন","সংখ্যা লিখুন","সংখ্যা লিখুন"]}]});renderBuilder();};
+document.getElementById("saveConfig").onclick=async()=>{
+ const st=document.getElementById("adminStatus");const {error}=await client.from("dawah_form_config").upsert({id:"main",config:formConfig});
+ st.textContent=error?"সংরক্ষণ হয়নি: "+error.message:"ফরমের নতুন টেবিল/ঘর প্রকাশিত হয়েছে।";if(!error)renderCustomTables();
+};
+document.getElementById("adminLogout").onclick=async()=>{await client.auth.signOut();document.getElementById("builder").style.display="none";document.getElementById("adminStatus").textContent="লগআউট হয়েছে।";};
+loadConfig();
+document.getElementById("send").onclick=async()=>{let month=document.getElementById("month").value,org=document.getElementById("org").value.trim(),reporter=document.getElementById("reporter").value.trim(),status=document.getElementById("status");
+if(!month||!org||!reporter){status.textContent="মাস, সাংগঠনিক পরিচিতি ও প্রতিবেদকের নাম পূরণ করুন।";return}
+let metrics={};document.querySelectorAll('input[type="number"]').forEach(x=>{let v=x.value===""?null:Number(x.value);if(v!==null&&(!Number.isInteger(v)||v<0)){metrics.invalid=true}else metrics[x.id]=v});
+if(metrics.invalid){status.textContent="শুধু ০ বা তার বেশি পূর্ণসংখ্যা লিখুন।";return}let b=document.getElementById("send");b.disabled=true;status.textContent="জমা হচ্ছে...";
+let {error}=await client.from("dawah_reports").insert({report_month:month+"-01",organization:org,reporter_name:reporter,metrics,custom_data:Object.fromEntries([...document.querySelectorAll("[data-custom]")].map(e=>[e.dataset.custom,e.value]))});b.disabled=false;
+status.textContent=error?"জমা হয়নি: "+error.message:"সফলভাবে জমা হয়েছে।";if(!error)document.querySelectorAll('input[type="number"]').forEach(x=>x.value="");};
+</script></body></html>
 
