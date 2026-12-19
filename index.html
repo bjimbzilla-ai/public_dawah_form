@@ -18,7 +18,12 @@
 <tr><td>কতজন সহযোগী সদস্য হয়েছেন</td><td><input type="number" min="0" id="helpers_meeting_total"></td><td><input type="number" min="0" id="helpers_meeting_male"></td><td><input type="number" min="0" id="helpers_meeting_female"></td></tr></table></div></section>
 <section id="customTables"></section><section class="panel" id="adminPanel"><h2>অ্যাডমিন প্যানেল</h2><p>শুধু অনুমোদিত অ্যাডমিন লগইন করে রিপোর্ট ফরমের নতুন টেবিল, কলাম, সারি ও ইনপুট ঘর তৈরি করতে পারবেন।</p><div class="meta"><div><label>অ্যাডমিন ইমেইল<input id="adminEmail" type="email"></label></div><div><label>পাসওয়ার্ড<input id="adminPassword" type="password"></label></div><div style="display:flex;align-items:end"><button id="adminLogin" type="button">অ্যাডমিন লগইন</button></div></div><div id="builder" style="display:none;margin-top:14px"><h3>ফরমের টেবিল সম্পাদনা</h3><div id="builderSections"></div><div class="actions"><button id="addSection" type="button">+ নতুন টেবিল</button><button id="saveConfig" type="button">ফরম সংরক্ষণ ও প্রকাশ</button><button id="adminLogout" type="button">লগআউট</button></div></div><span id="adminStatus"></span></section><div class="actions"><button id="send">তথ্য জমা দিন</button><span id="status"></span></div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
-const client = supabase.createClient(  "https://dvypgxxmstkmvrhacxca.supabase.co",  "sb_publishable_cH4RheLuQsTzjWH4uaNV6w_zSHr5Gmn");
+
+const client = supabase.createClient(
+  "https://dvypgxxmstkmvrhacxca.supabase.co",
+  "sb_publishable_cH4RheLuQsTzjWH4uaNV6w_zSHr5Gmn"
+);
+
 
 let formConfig={sections:[]};
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
